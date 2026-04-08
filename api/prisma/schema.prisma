@@ -1,0 +1,20 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Reporte {
+  id           String   @id @default(uuid())
+  tipoResiduo  String
+  nivelPeligro String
+  descripcion  String
+  prioridad    String
+  imageUrl     String
+  latitud      Float
+  longitud     Float
+  createdAt    DateTime @default(now())
+}
